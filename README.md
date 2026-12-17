@@ -28,6 +28,19 @@ npm run start
 to just serve the app normally.
 
 You should then be able to view the demo in your browser at `localhost:5000`.
+## Testing
+
+```
+npm test                 # unit tests (Vitest + Testing Library, ZingChart stubbed)
+npm run build            # e2e tests serve the built app from public/
+npm run test:e2e         # screenshot tests (Playwright, Chromium)
+npm run test:e2e:update  # regenerate baselines after an intentional UI change
+```
+
+The first time, run `npx playwright install chromium`. Baselines live in
+`tests/e2e/__screenshots__/` and were captured on macOS; font rendering differs
+by OS, so regenerate them if you run on another platform.
+
 ## Starting a new project
 
 This project was bootstrapped with [Svelte template](https://github.com/sveltejs/template) via this sequence of commands:

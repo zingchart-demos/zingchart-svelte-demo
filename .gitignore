@@ -107,3 +107,7 @@ dist
 /public/build/
 
 .DS_Store
+
+# Tests
+/test-results/
+/playwright-report/
