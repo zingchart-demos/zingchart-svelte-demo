@@ -1,3 +1,4 @@
+import {mount} from 'svelte'
 import App from './App.svelte'
 
 /* Import the CSS needed by sveltejs-prism */
@@ -16,7 +17,7 @@ import Prism from 'prismjs'
 import 'prism-svelte'
 
 
-const app = new App({
+const app = mount(App, {
 	target: document.body,
 })
 

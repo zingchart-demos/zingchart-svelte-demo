@@ -2,10 +2,6 @@ import {render, screen, fireEvent} from '@testing-library/svelte'
 import {vi} from 'vitest'
 import {get} from 'svelte/store'
 import {modules, showCode, gitBlob} from '../../src/stores'
-vi.mock('svelte-router-spa', async () => ({
-	Navigate: (await import('./NavigateStub.svelte')).default
-}))
-
 import TopButtonBar from '../../src/components/TopButtonBar.svelte'
 import DemoTitleBar from '../../src/components/DemoTitleBar.svelte'
 import CodeButtonBar from '../../src/components/CodeButtonBar.svelte'
@@ -81,5 +77,23 @@ describe('TopHeader', () => {
 	it('links to the GitHub repo', () => {
 		render(TopHeader, {currentRoute: route('/')})
 		expect(screen.getByAltText('Github logo').closest('a')).toHaveAttribute('href', expect.stringContaining('github.com'))
+	})
+})
+
+describe('router', () => {
+	it('navigate() updates the current path and history', async () => {
+		const {navigate, currentPath} = await import('../../src/router')
+		navigate('/events/')
+		expect(get(currentPath)).toBe('/events')
+		expect(window.location.pathname).toBe('/events')
+		navigate('/')
+		expect(get(currentPath)).toBe('/')
+	})
+
+	it('nav links navigate without reloading', async () => {
+		const {currentPath} = await import('../../src/router')
+		const {container} = render(TopButtonBar, {currentRoute: route('/')})
+		await fireEvent.click(container.querySelector('a[href="/methods"]'))
+		expect(get(currentPath)).toBe('/methods')
 	})
 })

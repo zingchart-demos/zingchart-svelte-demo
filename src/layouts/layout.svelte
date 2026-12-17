@@ -1,5 +1,4 @@
 <script>
-	import {Route} from 'svelte-router-spa'
 	import TopHeader from '../components/TopHeader.svelte'
 	import TopButtonBar from '../components/TopButtonBar.svelte'
 	import DemoTitleBar from '../components/DemoTitleBar.svelte'
@@ -7,8 +6,8 @@
 	import CodeView from '../components/CodeView.svelte'
 	import Footer from '../components/Footer.svelte'
 
-	export let params
 	export let currentRoute
+	export let component
 </script>
 
 <div class="app">
@@ -18,7 +17,7 @@
 	</section>
 	<section class="section">
 		<DemoTitleBar {currentRoute} />
-		<Route {currentRoute} {params} />
+		<svelte:component this={component} />
 	</section>
 	<section>
 		<CodeButtonBar {currentRoute} />

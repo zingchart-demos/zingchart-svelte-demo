@@ -24,7 +24,7 @@ describe('stores', () => {
 
 describe('routes', () => {
 	it('has a route for every module', () => {
-		const names = routes.map(r => (r.name === '/' ? '/' : '/' + r.name)).sort()
+		const names = routes.map(r => r.name).sort()
 		expect(names).toEqual(Object.keys(get(modules)).sort())
 	})
 })

@@ -1,7 +1,8 @@
 <script>
 	import {onMount} from 'svelte'
-	import {Router} from 'svelte-router-spa'
 	import {routes} from './routes'
+	import {currentPath} from './router'
+	import MainLayout from './layouts/layout.svelte'
 	import {modules, pubDate, version} from './stores'
 
 	// Load all of the code files and the
@@ -25,10 +26,14 @@
 
 	onMount(() => getCodeAndInfo())
 
+	// Unknown paths fall back to the first demo
+	$: route = routes.find(r => r.name === $currentPath) || routes[0]
+	$: currentRoute = {name: route.name, path: route.name}
+
 </script>
 
 <div class="app">
-	<Router {routes} />
+	<MainLayout {currentRoute} component={route.component} />
 </div>
 
 <style>

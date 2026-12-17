@@ -2,7 +2,7 @@
   /*
    * A single button on the navigation bar
    */
-	import {Navigate} from 'svelte-router-spa'
+	import {linkClick} from '../router'
 
 	export let path = ''
 	export let label = ''
@@ -13,12 +13,13 @@
 	$: isCurrent = (currentRoute && path && currentRoute.path === path)
 </script>
 
-<Navigate 
-	to={path} 
+<a
+	href={path}
 	title={label}
-	styles="{isCurrent ? 'navbtn current' : 'navbtn'}">
+	class={isCurrent ? 'navbtn current' : 'navbtn'}
+	on:click={(e) => linkClick(e, path)}>
 		{label}
-</Navigate>
+</a>
 
 <style>
 
